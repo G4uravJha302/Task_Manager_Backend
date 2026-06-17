@@ -5,20 +5,18 @@ dotenv.config();
 
 export async function Sendmail(mess, to) {
   const mailer = nodemailder.createTransport({
-    host: "smtp.gmail.com",
-    port: 587,
-    secure: false,
-    auth: {
-    user: "akhilendrajha03@gmail.com",
-    pass: "vryf hady pkcx qmic",
+    host : process.env.host,
+    port : process.env.port,
+    source  : process.env.source,
+    user : process.env.user,
+    pass : process.env.pass
   },
-
-  });
+);
 
   const payload = {
-    from: 'akhilendrajha03@gmail.com',
+    from: process.env.user,
     to: to,
-    subject: "Hello! please verify your email, keep it secret and safe, do not share with anyone",
+    subject: "Hey! please verify your email, keep it secret and safe, do not share with anyone",
     text: mess,
   }
 
